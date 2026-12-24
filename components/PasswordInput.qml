@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import "../singletons"
+import M3Shapes
 import QtQuick
 import QtQuick.Layouts 1.15
 import "shapes"
@@ -14,29 +15,16 @@ Item {
     property bool isError: false
     property bool isAuthenticating: false
     property bool capsLockOn: false
-    readonly property var shapeQueue: {
-        const getters = [
-            MaterialShapes.getSlanted,
-            MaterialShapes.getArch,
-            MaterialShapes.getFan,
-            MaterialShapes.getArrow,
-            MaterialShapes.getSemiCircle,
-            MaterialShapes.getTriangle,
-            MaterialShapes.getDiamond,
-            MaterialShapes.getClamShell,
-            MaterialShapes.getPentagon,
-            MaterialShapes.getGem,
-            MaterialShapes.getSunny,
-            MaterialShapes.getVerySunny,
-            MaterialShapes.getCookie4Sided,
-            MaterialShapes.getGhostish,
-            MaterialShapes.getSoftBurst
-        ];
-        for (let i = getters.length - 1; i > 0; i--) {
+
+    // Copied from Aether's modules/lock/center/InputField.qml. The dots use the same
+    // M3Shapes MaterialShape type the shell links, not a local polygon approximation.
+    readonly property list<int> shapeQueue: {
+        const shapes = [MaterialShape.Slanted, MaterialShape.Arch, MaterialShape.Fan, MaterialShape.Arrow, MaterialShape.SemiCircle, MaterialShape.Triangle, MaterialShape.Diamond, MaterialShape.ClamShell, MaterialShape.Pentagon, MaterialShape.Gem, MaterialShape.Sunny, MaterialShape.VerySunny, MaterialShape.Cookie4Sided, MaterialShape.Ghostish, MaterialShape.SoftBurst];
+        for (let i = shapes.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
-            [getters[i], getters[j]] = [getters[j], getters[i]];
+            [shapes[i], shapes[j]] = [shapes[j], shapes[i]];
         }
-        return getters;
+        return shapes;
     }
 
     ListModel {
@@ -329,18 +317,13 @@ Item {
                             removeAnim.start();
                         }
 
-                        ShapeCanvas {
+                        MaterialShape {
                             id: charShape
 
-                            // Aether swaps the MaterialShape enum to Circle here; the canvas
-                            // equivalent is a binding switch so ShapeCanvas morphs the polygon.
-                            property bool settled: false
-
                             anchors.centerIn: parent
-                            implicitWidth: dotList.implicitHeight * 1.5
-                            implicitHeight: dotList.implicitHeight * 1.5
+                            implicitSize: dotList.implicitHeight * 1.5
+                            shape: root.shapeQueue[char.index % root.shapeQueue.length] ?? MaterialShape.Circle
                             color: Theme.mOnSurface
-                            roundedPolygon: charShape.settled ? MaterialShapes.getCircle() : (root.shapeQueue[char.index % root.shapeQueue.length] ?? MaterialShapes.getCircle)()
                         }
 
                         SequentialAnimation {
@@ -392,8 +375,8 @@ Item {
 
                             PropertyAction {
                                 target: charShape
-                                property: "settled"
-                                value: true
+                                property: "shape"
+                                value: MaterialShape.Circle
                             }
 
                             ParallelAnimation {

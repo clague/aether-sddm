@@ -55,4 +55,6 @@ private home directory.
 - `metadata.desktop`, `aether-sddm.qmlproject` — theme metadata.
 
 The font is not duplicated here: `tools/install-sddm-theme.sh` copies Google Sans Flex from the
-checkout's `assets/google-sans-flex/` into the installed theme.
+checkout's `assets/google-sans-flex/` into the installed theme. The password dots use the same
+`M3Shapes` `MaterialShape` QML module as Aether (`qt6-m3shapes-git`); without it the greeter
+cannot load the theme.

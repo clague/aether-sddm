@@ -26,8 +26,10 @@ Aether 的独立登录界面主题，派生自 Caelestia SDDM Minimalist V2（`c
 yay -S aether-sddm-git
 ```
 
-该包只安装主题文件。需要在 `/etc/sddm.conf.d/` 中选择 `aether`，并按下方说明配置 Aether 的
-`theme.postHook` / `wallpaper.postHook`（或在本仓库执行 `./install.sh` 自动完成全部步骤）。
+安装后的提示会说明两种启用方式：在 KDE 的「登录屏幕 (SDDM)」设置中选择 `Aether SDDM`，然后运行
+`aether-sddm-setup --no-sddm-config`；或者直接运行 `aether-sddm-setup`，自动写入
+`/etc/sddm.conf.d/zz-aether.conf`、配置 Aether 的 postHook 并执行首次同步。
+注意 `zz-aether.conf` 的优先级高于 KDE 登录屏幕设置，存在该文件时在 KDE 中切换主题可能不生效。
 
 以桌面用户身份在本仓库目录执行（脚本会自动用 sudo 重新执行自身）：
 

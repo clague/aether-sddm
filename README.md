@@ -19,9 +19,11 @@ From AUR:
 yay -S aether-sddm-git
 ```
 
-The package installs the theme files only. Select `aether` in `/etc/sddm.conf.d/` and wire up
-Aether's `theme.postHook` / `wallpaper.postHook` as described below (or run `./install.sh` from
-this repository to do both automatically).
+The package's post-install message explains the two ways to select it. Either pick `Aether SDDM` in
+KDE's Login Screen (SDDM) settings and run `aether-sddm-setup --no-sddm-config`, or run
+`aether-sddm-setup` to write `/etc/sddm.conf.d/zz-aether.conf`, wire up Aether's postHooks and run
+the first sync. `zz-aether.conf` takes precedence over KDE's login screen config, so changing the
+theme in KDE later may have no effect while that file exists.
 
 From this repository, as your desktop user (the script re-executes itself with sudo):
 

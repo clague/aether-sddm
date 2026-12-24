@@ -69,9 +69,9 @@ jobs:
 
           rm -rf /tmp/aur
           git clone ssh://aur@aur.archlinux.org/aether-sddm-git.git /tmp/aur
-          cp PKGBUILD .SRCINFO /tmp/aur/
+          cp PKGBUILD .SRCINFO aether-sddm.install /tmp/aur/
           cd /tmp/aur
-          git add PKGBUILD .SRCINFO
+          git add PKGBUILD .SRCINFO aether-sddm.install
           if git diff --cached --quiet; then
             echo "No changes for AUR; skipping."
             exit 0

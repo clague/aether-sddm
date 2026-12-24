@@ -1,3 +1,5 @@
+**English** | [简体中文](README.zh-CN.md)
+
 # Aether SDDM theme
 
 Aether's standalone login screen, forked from Caelestia SDDM Minimalist V2 (`caelestia-sddm`).

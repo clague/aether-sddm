@@ -1,3 +1,5 @@
+[English](README.md) | **简体中文**
+
 # Aether SDDM 主题
 
 Aether 的独立登录界面主题，派生自 Caelestia SDDM Minimalist V2（`caelestia-sddm`）。在保留 Minimalist V2 布局的基础上增加了：

@@ -30,7 +30,10 @@ jobs:
           pacman -Syu --noconfirm --needed base-devel git openssh sudo
 
       - name: Checkout
-        uses: actions/checkout@v4
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch "${GITHUB_REF_NAME:-main}" \
+            "https://github.com/${GITHUB_REPOSITORY}.git" .
 
       - name: Prepare build user
         run: |

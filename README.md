@@ -1,7 +1,7 @@
 # Aether SDDM theme
 
-Aether's login screen, forked from Caelestia SDDM Minimalist V2 (`caelestia-sddm`). It keeps the
-Minimalist V2 layout and adds:
+Aether's standalone login screen, forked from Caelestia SDDM Minimalist V2 (`caelestia-sddm`).
+It keeps the Minimalist V2 layout and adds:
 
 - Scheme, wallpaper and avatar synced from Aether (`~/.local/state/aether`, `~/.config/aether`).
 - The lock screen's password animation: every new dot starts as a random Material 3 shape, pops
@@ -11,10 +11,10 @@ Minimalist V2 layout and adds:
 
 ## Install
 
-From the Aether checkout, as your desktop user (the script re-executes itself with sudo):
+From this repository, as your desktop user (the script re-executes itself with sudo):
 
 ```sh
-./tools/install-sddm-theme.sh
+./install.sh
 ```
 
 It installs to `/usr/share/sddm/themes/aether`, selects it via
@@ -29,6 +29,11 @@ sudo systemctl restart sddm
 
 The old `caelestia` theme is left in place as a fallback; switching back is changing `Current=` in
 `/etc/sddm.conf.d/zz-aether.conf` (or removing that file).
+
+The password dots use the same `M3Shapes` `MaterialShape` QML module as Aether
+(`qt6-m3shapes-git`); without it the greeter cannot load the theme. The bundled
+`assets/google-sans-flex/GoogleSansFlex.ttf` is copied into the installed theme, with its
+license alongside it.
 
 ## How sync works
 
@@ -52,9 +57,7 @@ private home directory.
 - `theme.conf` — defaults until the first sync; overwritten by sync.
 - `theme.conf.template` — UI defaults with color placeholders.
 - `scripts/sync.sh` — Aether state -> SDDM theme sync.
+- `install.sh` — installs the theme, selects it and wires the Aether postHooks.
+- `assets/google-sans-flex/` — bundled Google Sans Flex font and its license.
 - `metadata.desktop`, `aether-sddm.qmlproject` — theme metadata.
-
-The font is not duplicated here: `tools/install-sddm-theme.sh` copies Google Sans Flex from the
-checkout's `assets/google-sans-flex/` into the installed theme. The password dots use the same
-`M3Shapes` `MaterialShape` QML module as Aether (`qt6-m3shapes-git`); without it the greeter
-cannot load the theme.
+- `PROVENANCE.md` — origin and adaptation notes for the imported theme and animation.

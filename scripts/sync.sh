@@ -2,8 +2,8 @@
 # Publish Aether's scheme, wallpaper and avatar to the SDDM theme.
 #
 # Runs as root (the greeter cannot read the user's home). Aether's CLI calls it through
-# cli.json's theme.postHook / wallpaper.postHook, and `tools/install-sddm-theme.sh` runs it
-# once at install time. --posthook is accepted for compatibility and behaves like a normal run.
+# cli.json's theme.postHook / wallpaper.postHook, and `install.sh` runs it once at install
+# time. --posthook is accepted for compatibility and behaves like a normal run.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"

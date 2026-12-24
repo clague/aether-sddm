@@ -46,8 +46,8 @@ jobs:
       - name: Build package and generate .SRCINFO
         run: |
           set -euo pipefail
-          sudo -u builder makepkg --printsrcinfo > .SRCINFO
           sudo -u builder makepkg -f -d --noconfirm
+          sudo -u builder makepkg --printsrcinfo > .SRCINFO
 
       - name: Push to AUR
         env:

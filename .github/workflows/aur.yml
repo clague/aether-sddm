@@ -1,0 +1,78 @@
+name: Publish to AUR
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - PKGBUILD
+      - .github/workflows/aur.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aur-publish
+  cancel-in-progress: false
+
+jobs:
+  aur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: archlinux:latest
+      options: --user root
+
+    steps:
+      - name: Bootstrap container
+        run: |
+          set -euo pipefail
+          pacman -Syu --noconfirm --needed base-devel git openssh sudo
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare build user
+        run: |
+          set -euo pipefail
+          useradd -m builder
+          echo 'builder ALL=(ALL) NOPASSWD: ALL' >/etc/sudoers.d/builder
+          chmod 440 /etc/sudoers.d/builder
+          chown -R builder:builder "$GITHUB_WORKSPACE"
+
+      - name: Build package and generate .SRCINFO
+        run: |
+          set -euo pipefail
+          sudo -u builder makepkg --printsrcinfo > .SRCINFO
+          sudo -u builder makepkg -f -d --noconfirm
+
+      - name: Push to AUR
+        env:
+          AUR_SSH_PRIVATE_KEY: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+
+          if [[ -z ${AUR_SSH_PRIVATE_KEY:-} ]]; then
+            echo "::error::AUR_SSH_PRIVATE_KEY is not set"
+            exit 1
+          fi
+
+          install -d -m 700 /root/.ssh
+          printf '%s\n' "$AUR_SSH_PRIVATE_KEY" | tr -d '\r' > /root/.ssh/aur
+          chmod 600 /root/.ssh/aur
+          ssh-keygen -y -f /root/.ssh/aur >/dev/null
+          ssh-keyscan -H aur.archlinux.org >> /root/.ssh/known_hosts 2>/dev/null
+          printf 'Host aur.archlinux.org\n  IdentityFile /root/.ssh/aur\n  User aur\n  IdentitiesOnly yes\n' > /root/.ssh/config
+
+          rm -rf /tmp/aur
+          git clone ssh://aur@aur.archlinux.org/aether-sddm-git.git /tmp/aur
+          cp PKGBUILD .SRCINFO /tmp/aur/
+          cd /tmp/aur
+          git add PKGBUILD .SRCINFO
+          if git diff --cached --quiet; then
+            echo "No changes for AUR; skipping."
+            exit 0
+          fi
+          git -c user.name="clague" -c user.email="clague@users.noreply.github.com" \
+            commit -m "Update aether-sddm-git"
+          git push origin HEAD

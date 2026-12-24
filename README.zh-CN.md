@@ -20,6 +20,15 @@ Aether 的独立登录界面主题，派生自 Caelestia SDDM Minimalist V2（`c
 
 ## 安装
 
+从 AUR 安装：
+
+```sh
+yay -S aether-sddm-git
+```
+
+该包只安装主题文件。需要在 `/etc/sddm.conf.d/` 中选择 `aether`，并按下方说明配置 Aether 的
+`theme.postHook` / `wallpaper.postHook`（或在本仓库执行 `./install.sh` 自动完成全部步骤）。
+
 以桌面用户身份在本仓库目录执行（脚本会自动用 sudo 重新执行自身）：
 
 ```sh
@@ -51,6 +60,8 @@ sudo systemctl restart sddm
 4. 清理 `/var/lib/sddm/.cache/sddm-greeter-qt6`，使下次启动 greeter 时重新读取主题。
 
 所有用户文件都通过 `sudo -u` 以目标用户身份读取并限制大小，避免 greeter 权限问题与异常文件。
+
+`PKGBUILD` / `.SRCINFO` 用于发布 `aether-sddm-git` AUR 包。GitHub Actions（`.github/workflows/aur.yml`）会在 `PKGBUILD` 变化时重新构建并推送到 AUR；需要在仓库 Secrets 中配置 `AUR_SSH_PRIVATE_KEY`（AUR SSH 私钥）。
 
 ## 配置
 

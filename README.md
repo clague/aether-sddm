@@ -13,6 +13,16 @@ It keeps the Minimalist V2 layout and adds:
 
 ## Install
 
+From AUR:
+
+```sh
+yay -S aether-sddm-git
+```
+
+The package installs the theme files only. Select `aether` in `/etc/sddm.conf.d/` and wire up
+Aether's `theme.postHook` / `wallpaper.postHook` as described below (or run `./install.sh` from
+this repository to do both automatically).
+
 From this repository, as your desktop user (the script re-executes itself with sudo):
 
 ```sh
@@ -52,6 +62,10 @@ change. It:
 
 The `.face*` copies are made because the SDDM greeter runs as the `sddm` user and cannot read a
 private home directory.
+
+`PKGBUILD` / `.SRCINFO` publish the `aether-sddm-git` AUR package. GitHub Actions
+(`.github/workflows/aur.yml`) rebuilds the package and pushes it to AUR when `PKGBUILD` changes;
+it needs an `AUR_SSH_PRIVATE_KEY` repository secret holding an AUR SSH key.
 
 ## Files
 
